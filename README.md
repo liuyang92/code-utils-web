@@ -59,7 +59,7 @@ npm run preview  # 本地预览构建产物
 - csso（CSS 压缩）、terser（JS 压缩）
 - 无第三方 UI 库，自建设计令牌 + 基础组件（见 docs/DESIGN-TOKENS.md）
 - qrcode-generator（二维码生成）
-- Vitest 3（单元测试，`npm test` 运行 tests/ 64 个用例）
+- Vitest 3（单测框架；tests/ 用例已脱离仓库跟踪、仅本地保留，vitest.config.js 仍可用）
 
 ## 部署
 

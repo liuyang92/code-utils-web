@@ -40,7 +40,7 @@ src/
 ├── data/
 │   ├── samples.js             # 各工具示例内容
 │   └── regex-library.js       # 常用正则词条
-└── views/                     # 每个工具一个视图组件
+└── views/                     # 工具视图组件（42 工具共享 35 个视图文件；PrettierToolView 被 7 种语言复用、UuidToolView 服务 v4/v7）
     ├── HomeView.vue           # 首页（分组卡片导航）
     ├── PrettierToolView.vue   # Prettier 通用视图（JSON/JS/HTML/CSS/MD/YAML/Java）
     ├── SqlToolView.vue        # SQL（方言选择 + 美化/压缩）
@@ -55,7 +55,8 @@ src/
     ├── ColorToolView.vue      # 颜色转换
     ├── TimestampView.vue      # 时间戳互转
     ├── RegexToolView.vue      # 正则校验（测试 + 常用正则词典双 tab）
-    └── IntegrationToolView.vue # 接口测试
+    ├── IntegrationToolView.vue # 接口测试（含 cURL 导入）
+    └── …                        # 其余工具视图见 src/utils/tools.js 注册表
 ```
 
 ## 工具注册表（唯一数据源）
@@ -66,8 +67,7 @@ src/
 {
   id: 'json',
   name: 'JSON',
-  icon: 'json',          // SVG 图标名
-  category: 'format',    // format | codec | devutil
+  icon: 'json',          // SVG 图标名（对应 src/assets/svgs 的文件名）
   to: '/json',
   component: () => import('../views/PrettierToolView.vue'),
   meta: {                // 传给视图的参数
@@ -79,7 +79,7 @@ src/
 }
 ```
 
-路由表由 `buildRoutes(tools)` 生成；侧边栏由 `groupTools(tools)` 渲染。新增工具只改这一个文件。
+路由表由 `TOOL_GROUPS.flatMap(...)` 直接生成（`src/router/index.js`，统一懒加载）；侧边栏 / 命令面板 / 首页卡片遍历 `TOOL_GROUPS` / `ALL_TOOLS` 渲染。新增工具只需改 `tools.js` + 新增对应视图文件，不需要碰路由或侧边栏。
 
 ## 数据流
 

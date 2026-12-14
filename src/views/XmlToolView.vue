@@ -22,6 +22,7 @@ const meta = route.meta
 
 const { input } = useDraft('fmt.xml')
 const leftEditor = ref(null)
+const rightEditor = ref(null)
 const output = ref('')
 const running = ref('')
 const status = reactive({ type: 'info', message: `${input.value.length} 字符 · 待格式化`, line: 0, column: 0 })
@@ -130,7 +131,7 @@ useRestoreTool(meta.toolId, (req) => {
     </template>
     <template #toolbar-right>
       <BaseButton icon="sparkle" size="sm" variant="ghost" @click="demo">示例</BaseButton>
-      <EditorSearchBar :editor="leftEditor" />
+      <EditorSearchBar :editor="leftEditor" :editor2="rightEditor" />
       <IconButton name="swap" title="将右侧结果替换到输入" @click="swap" />
       <CopyButton :value="output" :disabled="!output" />
       <IconButton name="trash" title="全部清空" @click="clearAll" />
@@ -141,7 +142,7 @@ useRestoreTool(meta.toolId, (req) => {
         <EditorPane ref="leftEditor" v-model="input" lang="xml" placeholder-text="输入 XML，点击“格式化”" />
       </template>
       <template #right>
-        <EditorPane v-if="output" v-model="output" lang="xml" readonly />
+        <EditorPane ref="rightEditor" v-if="output" v-model="output" lang="xml" readonly />
         <EmptyState v-else icon="file" text="结果将展示在这里" />
       </template>
     </SplitPane>

@@ -134,7 +134,12 @@ function jumpTo(q, index, keepFocus = false) {
   if (!keepFocus) view.value.focus()
   return true
 }
-defineExpose({ countMatches, jumpTo })
+function clearSelection() {
+  if (!view.value) return
+  // 收起选区到当前位置（不解焦点、不滚动），用于无匹配时清除残留高亮
+  view.value.dispatch({ selection: { anchor: view.value.state.selection.main.head } })
+}
+defineExpose({ countMatches, jumpTo, clearSelection })
 
 onBeforeUnmount(() => {
   view.value?.destroy()

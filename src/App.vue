@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
 .app-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--z-overlay);
+  z-index: calc(var(--z-sidebar) - 1);
   background: var(--color-overlay);
 }
 .app-layout__content {

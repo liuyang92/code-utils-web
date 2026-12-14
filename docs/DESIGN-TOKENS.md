@@ -56,6 +56,10 @@
 | EditorPane | CodeMirror 6 封装：v-model、readOnly、行号、当前行高亮 | `modelValue`, `readonly`, `lang`, `minimap?` |
 | ToolLayout | 工具页通用骨架：标题/描述 + 工具条 + 双编辑器 + 状态行 + 高级插槽 | slots: toolbar-left/right, extra |
 | EmptyState | 空态占位（无匹配/无数据） | `text`, `icon` |
+| Collapsible | 分组折叠面板（侧边栏分组展开/收起） | `title`, `badge`, `defaultOpen` |
+| KeyValueEditor | Key-Value 表格编辑器（Params/Headers/Env 等通用 KV 输入，末行输入自动追加空行） | `modelValue`, `placeholderKey/Value`, `keyReadOnly`, `withCheck`（expose `effectiveRows()`） |
+| EditorSearchBar | 编辑器内嵌查找条（匹配计数/上下跳转，左源码右输出双栏联动，以格式化输出为主） | `editor`, `editor2` |
+| ErrorBoundary | 工具页运行时错误边界（捕获 TDZ 白屏等子树错误，展示错误卡片而非整页白屏） | —— |
 
 ### 编辑器主题
 
